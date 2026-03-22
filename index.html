@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tammliiiiiii</title>
+    <style>
+        /* ALL CSS STYLES INCLUDED HERE */
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffdee9 0%, #efe5ff 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        #card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 5px solid #fff;
+            max-width: 400px;
+            width: 85%;
+            z-index: 10;
+        }
+
+        h1 { 
+            color: #ff7495; 
+            font-size: 1.8rem; 
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .btn-container { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            gap: 20px; 
+            min-height: 120px;
+        }
+
+        button { 
+            padding: 12px 35px; 
+            border-radius: 15px; 
+            border: none; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 1.1rem;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn { 
+            background: #ff85a2; 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(255, 133, 162, 0.3);
+            z-index: 5;
+        }
+
+        #noBtn { 
+            background: #eee; 
+            color: #888; 
+            z-index: 1000;
+        }
+
+        .msg-box { 
+            color: #ff4d6d; 
+            font-weight: bold; 
+            font-size: 1.4rem; 
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div id="question-screen">
+            <h1 id="header">Tammliiiiiii<br>Do you love me?</h1>
+            <div class="btn-container">
+                <button id="yesBtn">YES</button>
+                <button id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <div id="success-screen" style="display:none;">
+            <div class="msg-box">
+                eheheh mane khbr j hatiii you loveee meeee the most loveee you tooo 💖
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        /* ALL JAVASCRIPT LOGIC INCLUDED HERE */
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionScreen = document.getElementById('question-screen');
+        const successScreen = document.getElementById('success-screen');
+
+        let yesScale = 1;
+
+        // Function to move NO and grow YES
+        function handleNo() {
+            // 1. Random position for NO button
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // 2. Make YES button grow bigger
+            yesScale += 0.2; // Grows by 20% every time
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        // Event listeners for NO button
+        noBtn.addEventListener('mouseover', handleNo);
+        noBtn.addEventListener('touchstart', handleNo);
+
+        // Event listener for YES button
+        yesBtn.addEventListener('click', () => {
+            questionScreen.style.display = 'none';
+            successScreen.style.display = 'block';
+            
+            // Celebration Confetti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff85a2', '#ffdee9', '#ffffff']
+            });
+        });
+    </script>
+</body>
+</html>
